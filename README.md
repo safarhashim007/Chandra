@@ -6,6 +6,116 @@ CHANDRA is a lunar image correspondence and registration system developed in res
 
 The current implementation combines learned dense matching, consistency checks, robust geometric verification, spatial coverage analysis, and interpretable registration outputs. The production path retains the official RoMa v2 inference behavior; LunarRoMa remains experimental and is not promoted.
 
+## 60–90 Second Demo
+
+[Watch the working CHANDRA mission-console demonstration on YouTube](https://youtu.be/UrAcNeREPVo)
+
+The video shows the local workflow: upload a lunar image, retrieve a reference, run Official RoMa v2 correspondence, apply geometric verification, and inspect the evidence bundle. The current presentation demo uses curated lunar reference imagery; it does not claim to be a Chandrayaan-2 benchmark or an ISRO dataset result.
+
+## Judge Path
+
+```text
+Problem → input imagery → candidate retrieval → RoMa matching
+        → geometric gate → VERIFIED / UNCERTAIN / REJECTED
+        → correspondence, registration, metrics, and provenance
+```
+
+**Retrieval proposes; geometry decides.** A visually plausible match is not accepted from image similarity or RMSE alone.
+
+## Evidence at a Glance
+
+| Claim | Current evidence | Status |
+|---|---|---|
+| Official matcher | Official RoMa v2 inference path | Implemented |
+| Lunar validation corpus | 20 curated LROC NAC observations | Small project corpus |
+| Held-out positive VRR | 2/4 evaluated positives | Incomplete |
+| Evaluated negative FAR | 0/3 evaluated negatives | Incomplete safety coverage |
+| Chandrayaan-2 benchmark | Not available locally | Planned |
+
+The live presentation profile is an offline local demo using Official RoMa v2 on Apple MPS. Experimental LunarRoMa adaptation is not promoted.
+
+## What Is Reproducible from GitHub
+
+The public repository contains the source code, configuration, tests, scientific reports, validation diagnostics, and frontend contract. It intentionally excludes model weights, raw NASA products, caches, and the prepared Mac demo bundle.
+
+| Deliverable | Public location | Reproduction status |
+|---|---|---|
+| Source and configuration | `chandrappan/`, `configs/`, `api/`, `scripts/` | Tracked |
+| Scientific regression tests | `tests/` and `Makefile` | Runnable with Python 3.10+ |
+| Accepted/rejected outputs | `results/validation_official_v2/diagnostics/` | Precomputed and tracked |
+| Benchmark and verification reports | `results/`, `docs/`, `PROJECT_STATE.md` | Inspectable |
+| Local live console | Prepared release bundle | Excluded from GitHub because it contains weights and data |
+
+The GitHub repository is therefore the reproducible evidence and source package. The local presentation bundle is a separate offline artifact for the screen recording.
+
+## Model Provenance and Checkpoint
+
+CHANDRA preserves the official RoMa v2 inference path. Download the matching v2.0.1 checkpoint from the upstream release:
+
+```bash
+mkdir -p checkpoints
+curl --http1.1 -L --retry 8 --retry-delay 5 --continue-at - \\
+  https://github.com/Parskatt/RoMaV2/releases/download/v2.0.1/romav2.0.1.pt \\
+  -o checkpoints/romav2_official.pt
+```
+
+Expected SHA256 for `checkpoints/romav2_official.pt`:
+
+```text
+1557dec0d21b62366465f7ff4d5fdf228cc695d0582e196ad2b80e05230828b7
+```
+
+Verify it before inference:
+
+```bash
+shasum -a 256 checkpoints/romav2_official.pt
+```
+
+The checkpoint is approximately 1.1 GB and is not committed to GitHub. The source release is [RoMa v2.0.1](https://github.com/Parskatt/RoMaV2/releases/tag/v2.0.1).
+
+## One-Command Source Verification
+
+After installing the declared Python dependencies and placing the verified checkpoint in `checkpoints/`, run:
+
+```bash
+make format && make lint && make test
+```
+
+For a focused API check:
+
+```bash
+make test-api
+```
+
+The expected result is a passing project test suite. The live browser console additionally requires the separately prepared offline presentation bundle; GitHub Pages cannot run the RoMa model.
+
+## Precomputed Demonstration Outputs
+
+These are precomputed local model outputs, not claims of live inference from GitHub Pages:
+
+- [Verified positive correspondence](results/validation_official_v2/diagnostics/accepted_positive_NAC_PHO_E074N3010_M1127569280L__NAC_PHO_E074N3010_M1127569280R.png)
+- [Rejected positive case](results/validation_official_v2/diagnostics/rejected_positive_NAC_PHO_E010N0230_M119699983L__NAC_PHO_E010N0230_M119699983R.png)
+- [Rejected negative case](results/validation_official_v2/diagnostics/rejected_negative_NAC_PHO_E010N0230_M119699983L__NAC_PHO_E074N3010_M119699983L.png)
+- [Registration verification report](docs/REGISTRATION_VERIFICATION.md)
+- [Project state and validation gate](PROJECT_STATE.md)
+
+The presentation workflow includes four prepared cases: a verified held-out case, difficult lighting, a failed held-out case, and a hard-negative rejection.
+
+## Development History
+
+The `dev` branch records the progression from repository setup to the current validation state. Representative commits include:
+
+- `cecaf3a` — rewrite README for the CHANDRA SIH problem;
+- `485b8c2` — prepare the hackathon release;
+- `9e26c22` — curate validated scientific LROC training pairs;
+- `0942230` — add scientific pair validation and curator core;
+- `b201fe1` — correct the RoMa refiner training objective;
+- `56ea784` — document the complete baseline handoff;
+- `0e581ea` — record complete geometric error statistics;
+- `066c2bb` — add geometric registration verification.
+
+See the full [commit history](https://github.com/safarhashim007/Chandra/commits/dev) for the auditable implementation trail.
+
 ![CHANDRA correspondence preview](results/validation_official_v2/diagnostics/accepted_positive_NAC_PHO_E074N3010_M1127569280L__NAC_PHO_E074N3010_M1127569280R.png)
 
 *Example of a tracked validation diagnostic showing candidate correspondence points across a lunar image pair.*
@@ -20,6 +130,37 @@ The current implementation combines learned dense matching, consistency checks, 
 | Department | **Department of Space / Indian Space Research Organisation** |
 | Category | **Software** |
 | Theme | **Space Technology** |
+
+## Submission Materials
+
+### SIH problem statement
+
+CHANDRA addresses SIH Problem Statement **26166**: multi-modal, sun-angle- and scale-invariant image correspondence using Chandrayaan-2 optical imagery (OHRC, TMC, and IIRS).
+
+### Team roles
+
+| Role | Responsibility |
+|---|---|
+| Project lead | Problem framing, scientific scope, and SIH submission coordination |
+| ML and matching | RoMa v2 integration, correspondence generation, and model evaluation |
+| Lunar geometry and verification | Coordinate conventions, transformations, RANSAC checks, and acceptance gates |
+| Data and provenance | Region packs, manifests, validation splits, metadata, and reproducibility |
+| Frontend and demo | Mission console, visualization, API integration, and presentation workflow |
+
+Add contributor names to these roles before final submission.
+
+### Architecture and screenshots
+
+- [Architecture notes](docs/ARCHITECTURE.md)
+- [Verified correspondence diagnostic](results/validation_official_v2/diagnostics/accepted_positive_NAC_PHO_E074N3010_M1127569280L__NAC_PHO_E074N3010_M1127569280R.png)
+- [Rejected-case diagnostic](results/validation_official_v2/diagnostics/rejected_positive_NAC_PHO_E010N0230_M119699983L__NAC_PHO_E010N0230_M119699983R.png)
+- [Frontend architecture audit](docs/frontend-architecture-audit.md)
+
+The architecture diagrams in this README and the linked diagnostics show the end-to-end flow from input imagery through retrieval, dense matching, geometric verification, registration, and evidence output.
+
+### Presentation deck
+
+- [Download the CHANDRA SIH 2026 presentation](output/presentations/CHANDRA_SIH_2026_6_Slide_Deck.pptx)
 
 ## The Problem
 
@@ -307,9 +448,11 @@ Focused checks are available through `make test-geo`, `make test-matching`, `mak
 
 ## Current Limitations
 
-- The available evaluation corpus is small and does not represent the official Chandrayaan-2 benchmark.
+- The current LROC corpus is small and does not represent the official Chandrayaan-2 benchmark.
+- Held-out positive VRR is 2/4 evaluated positives.
+- FAR is 0/3 evaluated negatives; this is incomplete safety coverage, not a complete false-acceptance evaluation.
+- Chandrayaan-2 benchmark integration is planned and is not yet available locally.
 - The current regional validation result is not a global lunar retrieval or localization claim.
-- Held-out positive verification is incomplete under the strict acceptance protocol.
 - Shadow and crater-semantic hard-negative coverage is incomplete.
 - The experimental LunarRoMa/refiner path did not pass the strict no-regression gate and is not promoted.
 - The official RoMa v2 path remains the production fallback.
