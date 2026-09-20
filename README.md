@@ -10,7 +10,11 @@ The current implementation combines learned dense matching, consistency checks, 
 
 [Watch the working CHANDRA mission-console demonstration on YouTube](https://youtu.be/UrAcNeREPVo)
 
+[Open the Vercel inspection build](https://frontend-eight-puce-20.vercel.app/)
+
 The video shows the local workflow: upload a lunar image, retrieve a reference, run Official RoMa v2 correspondence, apply geometric verification, and inspect the evidence bundle. The current presentation demo uses curated lunar reference imagery; it does not claim to be a Chandrayaan-2 benchmark or an ISRO dataset result.
+
+The Vercel URL is a static frontend inspection build only. It does not host the FastAPI backend, model checkpoint, reference data, or live image inference. Use the local presentation bundle for the working end-to-end demo.
 
 ## Judge Path
 
@@ -44,6 +48,7 @@ The public repository contains the source code, configuration, tests, scientific
 | Scientific regression tests | `tests/` and `Makefile` | Runnable with Python 3.10+ |
 | Accepted/rejected outputs | `results/validation_official_v2/diagnostics/` | Precomputed and tracked |
 | Benchmark and verification reports | `results/`, `docs/`, `PROJECT_STATE.md` | Inspectable |
+| Static UI inspection | [Vercel frontend](https://frontend-eight-puce-20.vercel.app/) | UI only; no live inference |
 | Local live console | Prepared release bundle | Excluded from GitHub because it contains weights and data |
 
 The GitHub repository is therefore the reproducible evidence and source package. The local presentation bundle is a separate offline artifact for the screen recording.
