@@ -74,3 +74,7 @@ Transfer `release/chandrappan_mac_m4_demo` to the MacBook Air, then run `./scrip
 ## Latest RP-001 D1 experiment
 
 `runs/rp001_demo_adaptation_v1` is intentionally ignored because it contains generated crop GT and checkpoint states. Its immutable pair manifest SHA256 is `b9a68b0c913e7059fc2bcc0ca93c89ba54fff207c1fb64268fd4c5ec5830c64e`. The selected state SHA256 is `11a443dda177d8a96611b96d8d57190aacc83f49f0307733e2c4dc14231e5610`. See ignored `paired_evaluation.json` and demo data card for the exact paired table. TEST was first evaluated after freeze for dense metrics, then explicitly re-evaluated at the user's request to obtain paired geometric VRR; it was never used to select preprocessing, LR, step, or checkpoint.
+
+## Source reproducibility cleanup
+
+A fresh source-only check on Python 3.12 with CPU PyTorch ran 65 tests successfully; one real-raster fixture test skipped because raw LROC files are not in the checkout. Ruff lint and format checks passed. The candidate audit can now read metadata without requiring the corresponding raw image paths; all other manifest readers remain strict by default. Runtime matching, registration gates and recorded scientific results are unchanged. CI is configured to repeat source checks; live inference and MPS remain separate hardware-dependent validation tasks.

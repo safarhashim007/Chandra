@@ -59,8 +59,8 @@ def _candidate_score(row: dict[str, object]) -> float:
 def build_audit(
     manifest_path: Path, train_manifest_path: Path, discovery_path: Path, curation_path: Path
 ) -> dict[str, object]:
-    records = read_manifest(manifest_path)
-    train_records = read_manifest(train_manifest_path)
+    records = read_manifest(manifest_path, check_paths=False)
+    train_records = read_manifest(train_manifest_path, check_paths=False)
     discovery_rows = json.loads(discovery_path.read_text(encoding="utf-8"))
     discovery = {row["site_id"]: row for row in discovery_rows}
     curation = _curation_by_region(curation_path)
