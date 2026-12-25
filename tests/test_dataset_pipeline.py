@@ -46,6 +46,15 @@ def test_manifest_roundtrip_and_missing_metadata(tmp_path: Path) -> None:
     assert restored[0].incidence_angle is None
 
 
+def test_metadata_only_manifest_preserves_strict_default(tmp_path: Path) -> None:
+    record = _record("a", "region-a", 0, path=str(tmp_path / "missing.tif"))
+    path = tmp_path / "images.parquet"
+    write_manifest([record], path)
+    with pytest.raises(FileNotFoundError):
+        read_manifest(path)
+    assert read_manifest(path, check_paths=False) == [record]
+
+
 def test_manifest_rejects_duplicate_products() -> None:
     with pytest.raises(ValueError, match="duplicate"):
         validate_manifest(

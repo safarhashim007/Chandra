@@ -166,7 +166,8 @@ def write_manifest(records: Iterable[ImageRecord], path: str | Path) -> None:
         raise ValueError(f"unsupported manifest format: {destination.suffix}")
 
 
-def read_manifest(path: str | Path) -> list[ImageRecord]:
+def read_manifest(path: str | Path, *, check_paths: bool = True) -> list[ImageRecord]:
+    """Read validated metadata; only metadata-only consumers may opt out of file checks."""
     source = Path(path)
     if source.suffix == ".parquet":
         import pyarrow.parquet as pq
@@ -202,4 +203,4 @@ def read_manifest(path: str | Path) -> list[ImageRecord]:
         raise ValueError(f"unsupported manifest format: {source.suffix}")
     for row in rows:
         row.setdefault("source_url", None)
-    return validate_manifest([ImageRecord(**row) for row in rows])
+    return validate_manifest([ImageRecord(**row) for row in rows], check_paths=check_paths)

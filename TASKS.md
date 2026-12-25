@@ -99,3 +99,10 @@ Depends on: RP-001
 Goal: Transfer a fully local, Official-RoMa-v2-only RP-001 presentation demo to a MacBook Air M4.
 
 Evidence: `release/chandrappan_mac_m4_demo/` contains 333 checksummed files (1,585,731,732 bytes): the official checkpoint, a local DINOv3 source cache, 20 processed observations, 12 cached TRAIN descriptors, thumbnails, a local FastAPI presentation app, prepared examples, and setup/start/doctor/preflight scripts. Raw PDS3, GT archive, training data, optimizer/D1 state, CUDA tools, and host caches are excluded. Ubuntu CUDA validated local release loading with an empty host Torch Hub cache, a held-out verified case, a rejected hard negative, and FastAPI integration. MPS execution, M4 timings/memory, CPU fallback, and browser rehearsal require the actual Mac.
+
+## SOURCE-CHECKS-001
+
+Status: DONE locally / CI verification pending
+Goal: Make source-only validation repeatable and separate recorded evaluation protocols.
+
+Evidence: CPU Python 3.12 checks: 65 passed, 1 optional raw fixture skipped. Ruff lint and format check passed. README links and protocol counts corrected; test dependencies declared and CPU CI added. No model checkpoint or threshold changes.

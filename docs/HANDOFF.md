@@ -40,3 +40,7 @@ Do not rerun or promote the D1 checkpoint. Diagnose the true scientific-mask cov
 ## Latest curation
 
 Run `scripts/curate_scientific_lroc.py` to reproduce `runs/lroc_curated_v1` and the provenance files in `results/`. It uses only the TRAIN split, evaluates 640px overlap-centred TIFF windows for mask/cycle-valid geographic GT, and reports corrupt-raster reads as explicit rejections. The frozen manifest contains three selected pairs; it is too small and geographically narrow for a smoke-training launch.
+
+## Source verification follow-up
+
+Install `requirements-dev.txt`, run Ruff and `make test` on a CPU environment. The metadata-only audit no longer requires local raw rasters; ordinary manifest readers still require files. The source-only suite passed 65 tests with one optional raw fixture skipped. The new GitHub Actions workflow repeats lint, format checking and tests. Do not interpret these tests as live RoMa, new lunar benchmark, or Mac M4 validation.
