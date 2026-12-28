@@ -106,3 +106,10 @@ See the [runbook](docs/RUNBOOK.md) and [Mac readiness report](results/MAC_M4_DEM
 - Revisit adaptation only after the stricter training and evaluation gates pass.
 
 Data sources: [LROC](https://lroc.im-ldi.com/images/downloads/) and [Chandrayaan-2 portal](https://chmapbrowse.issdc.gov.in/). Model provenance: [RoMa v2 paper](https://arxiv.org/abs/2511.15706) and [integration notes](docs/ROMAV2_INTERNALS.md).
+
+## Hackathon contributors
+
+CHANDRA was developed as a collaborative Smart India Hackathon project. Contributors to the original hackathon work include:
+
+- [Safar Hashim (@safarhashim007)](https://github.com/safarhashim007)
+- [Harinarayanan R (@hxr4)](https://github.com/hxr4)
